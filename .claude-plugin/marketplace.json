@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "ty-lsp",
-      "source": ".",
+      "source": "./",
       "description": "Python type checker (ty) from Astral for Claude Code - fast LSP alternative to Pyright"
     }
   ]
