@@ -1,0 +1,14 @@
+{
+  "name": "ty-lsp",
+  "owner": {
+    "name": "ty-lsp contributors",
+    "url": "https://github.com/ilepn/ty-lsp-claude-code"
+  },
+  "plugins": [
+    {
+      "name": "ty-lsp",
+      "source": "./",
+      "description": "Python type checker (ty) from Astral for Claude Code - fast LSP alternative to Pyright"
+    }
+  ]
+}

@@ -37,38 +37,35 @@ uvx ty@latest --version
 
 ## 🚀 Installation
 
-### Option 1: Install from Local Directory (Recommended for Testing)
+Claude Code installs plugins through **marketplaces**. This repo ships a
+`marketplace.json` alongside `plugin.json`, so the repo itself acts as a
+single-plugin marketplace you can point Claude Code at directly.
+
+### 1. Clone the repository
 
 ```bash
-# Clone this repository
-git clone https://github.com/YOUR_USERNAME/ty-lsp-claude-code.git
+git clone https://github.com/ilepn/ty-lsp-claude-code.git
 cd ty-lsp-claude-code
-
-# Install the plugin in Claude Code
-claude plugin install .
 ```
 
-### Option 2: Test Without Installing
+### 2. Register the marketplace and install the plugin
 
-For testing without permanent installation:
+Inside Claude Code, run:
 
-```bash
-# Run Claude Code with this plugin
-claude --plugin-dir /path/to/ty-lsp-claude-code
+```
+/plugin marketplace add /absolute/path/to/ty-lsp-claude-code
+/plugin install ty-lsp@ty-lsp
 ```
 
-### Option 3: Manual Installation
+The identifier is `<plugin-name>@<marketplace-name>`, and both are named
+`ty-lsp` here. Restart Claude Code (or reload plugins) after installing so
+the LSP server starts.
 
-1. Copy this directory to `~/.claude/plugins/local/ty-lsp/`
-2. Add to your `~/.claude/settings.json`:
+### 3. Verify
 
-```json
-{
-  "enabledPlugins": {
-    "ty-lsp@local": true
-  }
-}
-```
+Open any `.py` file — ty's language server runs via `uvx ty@latest server`
+and should start providing diagnostics. If `uvx` isn't on your `PATH`,
+see Prerequisites above.
 
 ## 🔧 Configuration
 
@@ -100,7 +97,7 @@ If you want to use ty exclusively and disable Pyright:
 {
   "enabledPlugins": {
     "pyright-lsp@claude-plugins-official": false,
-    "ty-lsp@local": true
+    "ty-lsp@ty-lsp": true
   }
 }
 ```
@@ -168,8 +165,9 @@ This plugin follows the [Claude Code plugin specification](https://code.claude.c
 ```
 ty-lsp-claude-code/
 ├── .claude-plugin/
-│   └── plugin.json      # Plugin manifest with LSP configuration
-└── README.md            # This file
+│   ├── plugin.json         # Plugin manifest with LSP configuration
+│   └── marketplace.json    # Marketplace manifest so the repo installs as a plugin
+└── README.md               # This file
 ```
 
 The LSP configuration in `plugin.json`:
